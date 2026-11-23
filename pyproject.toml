@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tushare-cli"
+version = "0.1.0"
+description = "Generic command-line interface for the Tushare financial data API"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "tushare>=1.4",
+    "click>=8.1",
+    "tabulate>=0.9",
+    "six>=1.17.0",
+]
+
+[project.scripts]
+tushare = "tushare_cli.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tushare_cli"]
+artifacts = [
+  "src/tushare_cli/data/*.json",
+  "src/tushare_cli/data/help/*.json",
+]

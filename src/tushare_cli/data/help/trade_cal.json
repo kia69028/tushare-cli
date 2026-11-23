@@ -1,0 +1,62 @@
+{
+  "title": "交易日历",
+  "description": "获取沪深证券交易所、中金所、上期所、郑商所、大商所、上能源等各交易所的交易日历（是否开市及上一交易日）。",
+  "inputs": [
+    {
+      "名称": "exchange",
+      "类型": "str",
+      "必选": "N",
+      "描述": "交易所 SSE上交所,SZSE深交所,CFFEX 中金所,SHFE 上期所,CZCE 郑商所,DCE 大商所,INE 上能源"
+    },
+    {
+      "名称": "start_date",
+      "类型": "str",
+      "必选": "N",
+      "描述": "开始日期 （格式：YYYYMMDD 下同）"
+    },
+    {
+      "名称": "end_date",
+      "类型": "str",
+      "必选": "N",
+      "描述": "结束日期"
+    },
+    {
+      "名称": "is_open",
+      "类型": "str",
+      "必选": "N",
+      "描述": "是否交易 '0'休市 '1'交易"
+    }
+  ],
+  "outputs": [
+    {
+      "名称": "exchange",
+      "类型": "str",
+      "默认显示": "Y",
+      "描述": "交易所 SSE上交所 SZSE深交所"
+    },
+    {
+      "名称": "cal_date",
+      "类型": "str",
+      "默认显示": "Y",
+      "描述": "日历日期"
+    },
+    {
+      "名称": "is_open",
+      "类型": "str",
+      "默认显示": "Y",
+      "描述": "是否交易 0休市 1交易"
+    },
+    {
+      "名称": "pretrade_date",
+      "类型": "str",
+      "默认显示": "Y",
+      "描述": "上一个交易日"
+    }
+  ],
+  "notes": [],
+  "examples": [
+    "pro = ts.pro_api()\n\n\ndf = pro.trade_cal(exchange='', start_date='20180101', end_date='20181231')",
+    "df = pro.query('trade_cal', start_date='20180101', end_date='20181231')"
+  ],
+  "category": "股票数据"
+}

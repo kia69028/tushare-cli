@@ -1,0 +1,53 @@
+{
+  "title": "复权因子",
+  "description": "获取A股股票每个交易日的复权因子，用于将未复权行情计算为前复权或后复权行情。",
+  "inputs": [
+    {
+      "名称": "ts_code",
+      "类型": "str",
+      "必选": "N",
+      "描述": "股票代码"
+    },
+    {
+      "名称": "trade_date",
+      "类型": "str",
+      "必选": "N",
+      "描述": "交易日期(YYYYMMDD，下同)"
+    },
+    {
+      "名称": "start_date",
+      "类型": "str",
+      "必选": "N",
+      "描述": "开始日期"
+    },
+    {
+      "名称": "end_date",
+      "类型": "str",
+      "必选": "N",
+      "描述": "结束日期"
+    }
+  ],
+  "outputs": [
+    {
+      "名称": "ts_code",
+      "类型": "str",
+      "描述": "股票代码"
+    },
+    {
+      "名称": "trade_date",
+      "类型": "str",
+      "描述": "交易日期"
+    },
+    {
+      "名称": "adj_factor",
+      "类型": "float",
+      "描述": "复权因子"
+    }
+  ],
+  "notes": [],
+  "examples": [
+    "pro = ts.pro_api()\n\n#提取000001全部复权因子\ndf = pro.adj_factor(ts_code='000001.SZ', trade_date='')\n\n\n#提取2018年7月18日复权因子\ndf = pro.adj_factor(ts_code='', trade_date='20180718')",
+    "df = pro.query('adj_factor',  trade_date='20180718')"
+  ],
+  "category": "股票数据"
+}
